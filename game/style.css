@@ -1,0 +1,35 @@
+/* The Lantern Keeper: the page is only a frame for the canvas. The game
+   paints its scene, inventory and dialogue itself, so it looks the same
+   in any desktop browser with no network at all. */
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #14101a;
+}
+
+main {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#game {
+  display: block;
+  width: min(100vw, calc(100vh * 1.5));
+  height: min(100vh, calc(100vw / 1.5));
+  image-rendering: auto;
+  touch-action: none;
+  cursor: default;
+}
+
+/* Read aloud, never shown: the status line screen readers announce. */
+#status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
